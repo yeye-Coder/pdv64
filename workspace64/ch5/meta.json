@@ -1,0 +1,41 @@
+{
+  "acoustic-audible": "audible574928.mp3",
+  "acoustic-raw": "",
+  "additional-files": [
+    "sensor-ai-cluster.json"
+  ],
+  "alarm": "amber",
+  "alarm-probability": 60.3,
+  "bandwidth-saving": false,
+  "client-id": "",
+  "daq-triggering-threshold": 0.003,
+  "datetime": "",
+  "frontend-watchdog-alarm": false,
+  "frontend-watchdog-alarm-code": 0,
+  "frontend-watchdog-alarm-desc": "",
+  "no-of-waveforms-collected": 2000,
+  "panel-id": "TESTPANEL-5",
+  "pd-alarm-ae": [
+    {
+      "alarm": "amber",
+      "corr-coeff": 8.888
+    }
+  ],
+  "pd-alarm-em": [
+    {
+      "alarm": "red",
+      "corr-coeff": 0.339
+    }
+  ],
+  "pd-type": "unknown",
+  "pd-type-probability": 60.3,
+  "prpd": "prpd.csv",
+  "samples-per-waveform": 256,
+  "sampling-rate-mhz": 100,
+  "sensor-id": "TESTSENSOR-1",
+  "substation-id": "TESTSTATION-1",
+  "switchgear-id": "TESTBOARD-1",
+  "sync-hz": 50.05,
+  "waveform": "waveform.csv",
+  "waveform-collection-time-in-seconds": 2
+}

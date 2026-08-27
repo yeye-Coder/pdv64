@@ -1,0 +1,91 @@
+{
+  "substation-id": "TESTSTATION-1",
+  "switchgear-id": "TESTBOARD-1",
+  "panel-id": "TESTPANEL-1",
+  "sensor-id": "TESTSENSOR-1",
+  "sensor-type": "sensor type",
+  "bandwidth-saving": false,
+  "sensor-factor": 1.001,
+  "pdtypes-for-alarm": [
+    "Internal"
+  ],
+  "resample-level": 85,
+  "alternate-mode": true,
+  "qmax-percent": 5,
+  "upload-interval-seconds": 900,
+  "sampling-rate-mhz": 250,
+  "daq-req": "undefined",
+  "max-daq-d": 0,
+  "min-no-of-pulses": 1000,
+  "samples-per-waveform": 256,
+  "cluster-method": "kmeans",
+  "no-of-cluster": 1,
+  "cluster-threshold": 0.8,
+  "waveform-per-cluster": 1,
+  "gain-mode": "Auto-Gain-mode-1",
+  "auto-gain-high-threshold": 9,
+  "auto-gain-low-threshold": 4,
+  "auto-gain-sample-time": 500,
+  "daq-gain": 40,
+  "trigger-mode": "Auto-Trigger-mode-1",
+  "auto-trigger-high-threshold": 50,
+  "auto-trigger-low-threshold": 25,
+  "auto-trigger-sample-time": 500,
+  "daq-triggering-threshold": 30,
+  "trigger-magnitude": 7,
+  "feature-length": 32,
+  "prpd-row": 32,
+  "prpd-col": 64,
+  "lna": false,
+  "shc": false,
+  "shc-interval": 0,
+  "calibration-factor": 0.3,
+  "oem": "",
+  "model": "To be defined",
+  "manufactured-date": "",
+  "gear_1": 1,
+  "trigger_val_1": 0.02,
+  "sample_count_1": 500,
+  "sampling_time_1": 20,
+  "gear_2": 1,
+  "trigger_val_2": 0.02,
+  "sample_count_2": 500,
+  "sampling_time_2": 20,
+  "gear_3": 1,
+  "trigger_val_3": 0.02,
+  "sample_count_3": 500,
+  "sampling_time_3": 20,
+  "gear_4": 1,
+  "trigger_val_4": 0.02,
+  "sample_count_4": 500,
+  "sampling_time_4": 20,
+  "LPF": 65,
+  "HPF": 0.1,
+  "cnn-properties": [
+    {
+      "key": "use_prpd_data",
+      "value": "true",
+      "datatype": "boolean"
+    },
+    {
+      "key": "use_waveform_data",
+      "value": "false",
+      "datatype": "boolean"
+    },
+    {
+      "key": "cluster_num",
+      "value": "0",
+      "datatype": "integer"
+    },
+    {
+      "key": "resample_flag",
+      "value": "true",
+      "datatype": "boolean"
+    },
+    {
+      "key": "resample_percentage",
+      "value": "0",
+      "datatype": "integer"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "panels": [
+    "STN/TESTSTATION-1/SWB/TESTBOARD-1/PNL/TESTPANEL-1"
+  ],
+  "substation-id": "TESTSTATION-1",
+  "upload-interval": 120
+}

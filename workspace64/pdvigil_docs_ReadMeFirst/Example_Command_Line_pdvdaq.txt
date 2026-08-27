@@ -1,0 +1,27 @@
+./pdvdaq_v4c \
+ --channel_no=1 \
+ --sample_count=100 \
+ --sample_time=10.0 \
+ --gear=0 \
+ --trigger_val=0.1 \
+ --pulse_len=256 \
+ --pulse_tlen=64 \
+ --checking=0 \
+ --d_hpf=0.1 \
+ --d_lpf=69.0 \
+ --hd_hpf=0
+
+####################################################################################################
+./pdvdaq \                   # Executable Name
+  --channel_no=1 \          # Select Acquisition Channel ID. Range: (1,2,3,4,5,6,7,8)
+  --sample_count=100 \      # Set Max Pulse Count per acquisition. Range: (1~5000)
+  --sample_time=10.0 \      # Set Max Acquisition Timeout (seconds). Range: (1~600)
+  --gear=1 \                # Set Signal Amplification (Gain). 0: Off (Normal); 1: On (Amplify)
+  --trigger_val=1.00 \      # Set Trigger Threshold (mV). Range: (0~2000)
+  --pulse_len=256 \         # Set Pulse Length (Sampling Points). Range: (1~500)
+  --pulse_tlen=64 \         # Set Pre-trigger Pulse Length (Sampling Points). Range: (1 ~ the smaller of 128 and pulse_len/2)
+  --checking=1 \            # Set Self-Health Check Signal. 0: Off; 1: On
+  --d_hpf=5.0 \             # Set Digital High Pass Filter (MHz). Range: (1~119.9); =120: Bypass
+  --d_lpf=69.0 \            # Set Digital Low Pass Filter (MHz). Range: (1~119.9); =120: Bypass
+  --hd_hpf=0                # Set Hardware 5MHz High Pass Filter. 0: Off (Bypass); 1: On (Enable)
+####################################################################################################

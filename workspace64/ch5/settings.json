@@ -1,0 +1,91 @@
+{
+  "HPF": 2,
+  "LPF": 65,
+  "alternate-mode": true,
+  "auto-gain-high-threshold": 9,
+  "auto-gain-low-threshold": 4,
+  "auto-gain-sample-time": 500,
+  "auto-trigger-high-threshold": 50,
+  "auto-trigger-low-threshold": 25,
+  "auto-trigger-sample-time": 500,
+  "bandwidth-saving": false,
+  "calibration-factor": 1.68,
+  "cluster-method": "kmeans",
+  "cluster-threshold": 0.2,
+  "cnn-properties": [
+    {
+      "datatype": "boolean",
+      "key": "use_prpd_data",
+      "value": "true"
+    },
+    {
+      "datatype": "boolean",
+      "key": "use_waveform_data",
+      "value": "false"
+    },
+    {
+      "datatype": "integer",
+      "key": "cluster_num",
+      "value": "0"
+    },
+    {
+      "datatype": "boolean",
+      "key": "resample_flag",
+      "value": "true"
+    },
+    {
+      "datatype": "integer",
+      "key": "resample_percentage",
+      "value": "0"
+    }
+  ],
+  "daq-gain": 40,
+  "daq-req": "undefined",
+  "daq-triggering-threshold": 30,
+  "feature-length": 32,
+  "gain-mode": "Auto-Gain-mode-1",
+  "gear_1": 1,
+  "gear_2": 1,
+  "gear_3": 1,
+  "gear_4": 1,
+  "lna": false,
+  "manufactured-date": "",
+  "max-daq-d": 0,
+  "min-no-of-pulses": 1000,
+  "model": "To be defined",
+  "no-of-cluster": 0,
+  "oem": "",
+  "panel-id": "TESTPANEL-5",
+  "pdtypes-for-alarm": [
+    "Internal"
+  ],
+  "prpd-col": 64,
+  "prpd-row": 32,
+  "qmax-percent": 5,
+  "resample-level": 85,
+  "sample_count_1": 500,
+  "sample_count_2": 500,
+  "sample_count_3": 500,
+  "sample_count_4": 500,
+  "samples-per-waveform": 256,
+  "sampling-rate-mhz": 250,
+  "sampling_time_1": 10,
+  "sampling_time_2": 10,
+  "sampling_time_3": 10,
+  "sampling_time_4": 10,
+  "sensor-factor": 1.001,
+  "sensor-id": "TESTSENSOR-1",
+  "sensor-type": "sensor type",
+  "shc": true,
+  "shc-interval": 0,
+  "substation-id": "TESTSTATION-1",
+  "switchgear-id": "TESTBOARD-1",
+  "trigger-magnitude": 7,
+  "trigger-mode": "Auto-Trigger-mode-1",
+  "trigger_val_1": 3,
+  "trigger_val_2": 3,
+  "trigger_val_3": 3,
+  "trigger_val_4": 3,
+  "upload-interval-seconds": 900,
+  "waveform-per-cluster": 1
+}

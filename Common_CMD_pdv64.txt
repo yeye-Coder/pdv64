@@ -1,0 +1,441 @@
+######################################################################################################
+INSTALL/UPDATE Chrome:
+lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/Downloads$ sudo apt install ./google-chrome-stable_current_amd64.deb
+
+
+######################################################################################################
+UPDATE System
+sudo apt upgrade
+
+
+######################################################################################################
+NETWORK SETTING TO CONNECT TO 192.168.1.100:
+Your ethernet interface (enxf8e43beaaf99) has no IPv4 address, so it can't reach 192.168.1.100. You need to give it a static IP on the same subnet. Since your WiFi is on 192.168.88.x, there's no conflict with using 192.168.1.x on ethernet.
+
+1. Quick temporary fix (lost after reboot):
+
+bash
+sudo ip addr add 192.168.1.50/24 dev enxf8e43beaaf99
+sudo ip link set enxf8e43beaaf99 up
+ping 192.168.1.100
+
+2. Permanent fix via command line (nmcli):
+
+bash
+sudo nmcli con add type ethernet ifname enxf8e43beaaf99 con-name direct-link \
+  ipv4.method manual ipv4.addresses 192.168.1.50/24
+sudo nmcli con up direct-link
+
+The key detail: don't set a gateway or DNS on the ethernet connection. That way your internet traffic keeps flowing through WiFi, and only traffic destined for 192.168.1.x goes out the ethernet port.
+
+Verify with ping 192.168.1.100 — if it replies, you're connected.
+
+
+######################################################################################################
+lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$ source tf214_conv/bin/activate
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$ deactivate
+lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$ 
+
+lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv/workspace$ source ~/tf214_conv/bin/activate
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv/workspace$ deactivate
+lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv/workspace$ 
+
+#lhq_202600827
+
+# ~ lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv64/workspace64$ source ~/tf214_conv/bin/activate
+# ~ (tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv64/workspace64$
+
+# Auto trigger level: "alternate_mode"
+# resample_for_prpd: "no_of_cluster" (no-of-cluster): 0: resample_for_prpd(); 1: resample_for_prpd_envelope() #lhq_20260301
+
+# ~ (tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv64/workspace64$ ./gobloblinux64 -v
+# ~ Build Version: PD-NTU-Y4 2025-06-04T02:44:29+0000
+# ~ (tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv64/workspace64$ 
+
+# ~ (tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv64/workspace64$ ./pdvdaq -v
+	# ~ Version: pdvdaq25014x8c_v4ca_ETH_2026-8-3
+	# ~ Version notes Pdvigil DAQ program for:
+	# ~ - Hardware model: Ax8c_B260301+D25014v260301
+	# ~ - IP core version: v4ca_2026-8-3
+	# ~ - SBC model: Raspberry Pi
+	# ~ - OS: Brookworm 64-bit
+# ~ (tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/pdv64/workspace64$ 
+
+# kmeans_n_win_ampl_clustering() is implemented
+# prpd_correction() is implemented
+# 
+# #ai000-#ai015 are used to denote functions in lhq_ai_TF_pkg.py
+# #pkg000-#pkg032 are used to denote the functions in pdv_pkg.py
+
+# pdv_pkg import csv_txt_array_write, csv_txt_array_read from lhq_ai_TF_pkg.py
+
+
+######################################################################################################
+./pdvdaq  --channel_no=1  --sample_count=1000  --sample_time=10.0  --gear=1  --trigger_val=0.02  --pulse_len=256  --pulse_tlen=64  --checking=0  --d_hpf=0.1  --d_lpf=69.0  --hd_hpf=1 --ip_addr=192.168.1.100 --port=5000
+
+
+CODE MODIFIED ON UBUNTU
+######################################################################################################
+######################################################################################################
+#01
+Geany:
+Build/Execute commands/Execute: ==> '/home/lhq/tf214_conv/bin/python3 "%f"'
+
+#02
+pdv_config.py:
+line 23: "home/pdv" ==> "home/lhq/pdv"
+
+#03
+lhq_ai_TF_pkg.py:
+line 2609:
+import tflite_runtime.interpreter as tflite
+==>
+try:
+    import tflite_runtime.interpreter as tflite
+except ModuleNotFoundError:
+    import tensorflow.lite as tflite
+
+#04
+modify all pdv/workspace
+==>
+pdv64/workspace64
+
+#05
+replace pdvdaq for arm32
+BY:
+pdvdaq for ubuntu linux 64
+
+#06
+replace goblobarm32
+BY:
+gobloblinux64
+
+#07
+Install mqtt terminal:
+sudo apt update
+sudo apt install mosquitto-clients
+#
+mosquitto_pub --version
+mosquitto_sub --version
+
+Git in PDV64
+######################################################################################################
+######################################################################################################
+1. Initialize Git (if not already done)
+bash
+cd ~/pdv64
+git init
+2. Add your GitHub remote
+bash
+git remote add origin https://github.com/yeye-Coder/pdv64.git
+3. Place the .gitignore file
+
+Copy the .gitignore file to your ~/pdv64 folder root.
+
+4. Stage files (the .gitignore will prevent ignored files from being added)
+bash
+git add .
+5. Commit
+bash
+git commit -m "Initial commit: Add project files with .gitignore"
+6. Push to GitHub
+bash
+git branch -M main
+git push -u origin main
+Quick Check
+
+To see if git is already initialized in pdv64:
+
+bash
+ls -la ~/pdv64 | grep git
+
+If you see a .git folder, it's already initialized. If not, you need to run git init.
+
+Pro Tip: Before pushing, verify the .gitignore is working:
+
+bash
+git status
+
+You should NOT see any *_prpd.csv, *_waveform.csv, *_result.json, or __pycache__ files in the output if it's configured correctly. 🚀
+
+
+
+
+
+
+
+
+Raspberry PI: Python VENV for Tensor-Flow (tflite_env) BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+
+sudo apt update 						#?_20250720
+sudo apt install python3-pip -y 				#?_20250720
+
+python3 -m venv tflite_env 					#?_20250720
+source tflite_env/bin/activate 					#?_20250720
+(tflite_env)...:~$
+
+pip install --upgrade pip 					#?_20250720
+pip install tflite-runtime numpy==1.26.4			#?_20250826
+pip install scipy						#?_20250826
+pip install scikit-learn					#?_20250826
+pip install matplotlib						#?_20250826
+
+Raspberry PI: Python VENV for Tensor-Flow (tflite_env) EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+
+Raspberry PI: Python VENV for PyTorch (pd-detection) BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+
+sudo apt update 						#?_20250720
+sudo apt install python3-pip -y 				#?_20250720
+
+python3 -m venv /pd-detection/venv/pdrun 			#?_20250720
+source pd-detection/venv/pdrun/bin/activate 			#?_20250720
+(tflite_env)...:~$
+
+pip install --upgrade pip 						#?_20250720
+pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2		#?_20250826
+pip install matplotlib scikit-learn opencv-python cython tqdm kneed	#?_20250826
+pip install numpy==1.24.4						#?_20250826
+
+------------------------------------------------------------------------------------------------------------------
+#!/bin/bash
+
+VENV_DIR="$HOME/pd-detection/venv/pdrun"
+
+echo "checking running env..."
+
+if [ -d "$VENV_DIR" ]; then
+	echo "python venv exists"
+else
+	echo "creating python venv..."
+	python3 -m venv "$VENV_DIR"
+	
+source "$VENV_DIR/bin/activate"
+
+echo "install need packages..."
+pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2
+pip install matplotlib scikit-learn opencv-python cython tqdm kneed
+pip install numpy==1.24.4
+fi
+echo "python running env finished!"
+
+Raspberry PI: Python VENV for Tensor-Flow (tflite_env) EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+
+
+
+Run inference on Raspberry Pi BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# You only need to copy prpd_model.tflite to the Raspberry Pi for inference.DearDear
+
+python3 raspi_inference.py 					#?_20250720
+
+python3 raspi_inference.py #?_20250720
+
+# NumPy (1.26.4) requires OpenBLAS, but your Raspberry Pi is missing the required shared library.
+
+sudo apt update
+sudo apt install libopenblas0
+
+python3 raspi_inference.py #?_20250720
+(tflite_env) lhq@raspberrypi:~/TF_Model $ python3 raspi_inference.py
+
+Congradulation on myself!!! #?_20250720
+Run inference on Raspberry Pi EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+
+LHQ_20250828
+Ubuntu (tf214_conv) Model Training and Inference BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+0. Set up environment on Ubuntu ############################################################################
+sudo apt update
+sudo apt install python3-pip -y
+
+lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$
+python3.10 -m venv tf214_conv
+source tf214_conv/bin/activate
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$
+
+pip install --upgrade pip setuptools wheel
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$ pip uninstall -y tensorflow keras
+WARNING: Skipping tensorflow as it is not installed.
+WARNING: Skipping keras as it is not installed.
+
+pip install "tensorflow==2.14.*" "keras==2.14.*" "numpy<2.0"
+pip install numpy scikit-learn matplotlib
+
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$ python - << 'PY'
+import tensorflow as tf, numpy, sys
+print("TF   :", tf.__version__)
+print("NumPy:", numpy.__version__)
+# If you import standalone keras in your code, check it too:
+try:
+    import keras
+    print("Keras:", keras.__version__)
+except Exception as e:
+    print("Standalone keras not used:", e)
+PY
+
+1. Train TF Model (train_and_convert.py) using train_and_convert.py ########################################
+
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~$ cd TF_Model
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/TF_Model$ python train_and_convert.py
+...
+287/287 [==============================] - 1s 2ms/step - loss: 0.0962 - accuracy: 0.9560 - val_loss: 0.0162 - val_accuracy: 0.9961
+Epoch 2/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0166 - accuracy: 0.9956 - val_loss: 0.0129 - val_accuracy: 0.9956
+Epoch 3/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0099 - accuracy: 0.9968 - val_loss: 0.0138 - val_accuracy: 0.9952
+Epoch 4/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0101 - accuracy: 0.9972 - val_loss: 0.0113 - val_accuracy: 0.9952
+Epoch 5/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0047 - accuracy: 0.9984 - val_loss: 0.0152 - val_accuracy: 0.9956
+Epoch 6/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0038 - accuracy: 0.9986 - val_loss: 0.0102 - val_accuracy: 0.9969
+Epoch 7/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0038 - accuracy: 0.9989 - val_loss: 0.0077 - val_accuracy: 0.9978
+Epoch 8/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0035 - accuracy: 0.9988 - val_loss: 0.0111 - val_accuracy: 0.9961
+Epoch 9/10
+287/287 [==============================] - 1s 2ms/step - loss: 0.0027 - accuracy: 0.9992 - val_loss: 0.0085 - val_accuracy: 0.9974
+Epoch 10/10
+287/287 [==============================] - 1s 2ms/step - loss: 4.1143e-04 - accuracy: 0.9999 - val_loss: 0.0032 - val_accuracy: 0.9987
+...
+Conversion complete. Saved as prpd_model.tflite
+
+2. Dataset directory architecture ##########################################################################
+
+(tf214_conv) hongqun@jason-Super-Server:~/TF_Model$ pwd
+/home/hongqun/TF_Model
+(tf214_conv) hongqun@jason-Super-Server:~/TF_Model$ 
+TF_Model/
+├── dataset/
+│   ├── Internel/
+│   │   ├── 001.csv
+│   │   └── 002.csv
+│   ├── Noise/
+│   │   ├── 003.csv
+│   │   └── 004.csv
+
+
+4. Inference use all dataset as test dataset ###############################################################
+2025-08-28 16:49:06.159239: I tensorflow/core/util/port.cc:111] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-08-28 16:49:06.160528: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-08-28 16:49:06.184438: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-08-28 16:49:06.184464: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-08-28 16:49:06.184484: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-08-28 16:49:06.189150: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-08-28 16:49:06.189318: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-08-28 16:49:06.645539: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+
+=== Inference Accuracy Report ===
+Internel            : 4504/4505 correct (99.98%)
+Noise               : 6947/6949 correct (99.97%)
+
+Total: 11451/11454 correct (99.97%)
+
+=== Misclassified Samples ===
+dataset/Internel/xI_0521_2334_prpd_resampled_cluster_1_300vf_ds.csv → Expected: Internel, Predicted: Noise
+dataset/Noise/mr202601_0_prpd_60vf_ds.csv → Expected: Noise, Predicted: Internel
+dataset/Noise/mr204559_1_prpd_60_ds.csv → Expected: Noise, Predicted: Internel
+
+Report saved to 'report.txt'
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/TF_Model$ 
+
+Ubuntu (tf214_conv) Model Training and Inference EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+
+
+#########################################################
+List environments you created manually:
+find ~ -type f -name "activate" #Global dir
+find . -type f -name "activate"	#pwd dir
+
+#########################################################
+To check TensorFlow version:
+python -c "import tensorflow as tf; print(tf.__version__)"
+
+#########################################################
+(tflite_env) pdv@raspberrypi:~ $ python -c "import scipy; print(scipy.__version__)"
+1.16.1
+(tflite_env) pdv@raspberrypi:~ $ 
+(tflite_env) pdv@raspberrypi:~ $ python -c "import sklearn; print(sklearn.__version__)"
+1.7.1
+(tflite_env) pdv@raspberrypi:~ $ 
+(tflite_env) pdv@raspberrypi:~ $ python -c "import matplotlib; print(matplotlib.__version__)"
+3.10.5
+(tflite_env) pdv@raspberrypi:~ $ 
+
+#########################################################
+Fix Part 1: Downgrade NumPy to a compatible version
+Inside your virtual environment (tflite_env):
+pip uninstall numpy
+pip install numpy==1.26.4
+
+#########################################################
+pip show tensorflow
+pip uninstall tensorflow
+pip install tensorflow==2.11
+(or pip install --upgrade tensorflow==2.11)
+
+If you want to keep both versions (e.g., for different projects), you can:
+Create a separate environment:
+
+#########################################################
+On ubuntu how to check tensorflow version?
+
+Option 1: Python command (recommended)
+python -c "import tensorflow as tf; print(tf.__version__)"
+This will output something like:
+2.11.0
+
+Option 2: Use pip show
+pip show tensorflow
+Name: tensorflow
+Version: 2.11.0
+Summary: TensorFlow is an open source machine learning framework
+...
+
+#########################################################
+how to find the numpy version?
+Option 1: Python command (recommended)
+python -c "import numpy as np; print(np.__version__)"
+Example output:
+1.26.4
+
+Option 2: Use pip show
+pip show numpy
+This shows details like:
+Name: numpy
+Version: 2.1.3
+Summary: NumPy is the fundamental package for array computing with Python.
+
+##########################################################
+Find venvs by looking for pyvenv.cfg
+This is the most reliable method:
+find ~ -type f -name "pyvenv.cfg"
+This lists all venvs created under your home directory.
+🧠 Example Output:
+/home/yourname/tf_env310/pyvenv.cfg
+/home/yourname/myproject/venv/pyvenv.cfg
+
+##########################################################
+Check if You’re Inside a venv (current shell)
+echo $VIRTUAL_ENV
+
+tflite-runtime version (Raspberry PI) ####################
+(tflite_env) pdv@raspberrypi:~ $ python -c "import tflite_runtime; print('tflite-runtime version:', tflite_runtime.__version__)"
+tflite-runtime version: 2.14.0
+(tflite_env) pdv@raspberrypi:~ $ 
+
+TF version (Ubuntu) ######################################
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/TF_Model$ python -c "import tensorflow as tf; print('TF version:', tf.__version__)"
+2025-08-28 17:11:17.226382: I tensorflow/core/util/port.cc:111] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-08-28 17:11:17.227636: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-08-28 17:11:17.250538: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-08-28 17:11:17.250565: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-08-28 17:11:17.250585: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-08-28 17:11:17.254895: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-08-28 17:11:17.255055: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-08-28 17:11:17.783544: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+TF version: 2.14.1
+(tf214_conv) lhq@hongqun-HP-ZBook-Studio-15-6-inch-G8-Mobile-Workstation-PC:~/TF_Model$ 
+
+
